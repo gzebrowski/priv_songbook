@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Songbook PDF Export</title>
+    <style>
+        @font-face {
+            font-family: OpenSans;
+            src: local('OpenSans'), url({{ font_path }});
+        }
+        @page {
+            size: A4;
+            margin: 2cm;
+        }
+        
+        body {
+            font-family: OpenSans;
+            line-height: 1.5;
+            color: #333;
+            font-size: 24px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #333;
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            margin: 0 0 10px 0;
+        }
+        
+        .header p {
+            margin: 5px 0;
+            font-size: 24px;
+            color: #666;
+        }
+        
+        .song {
+            page-break-inside: avoid;
+            margin-bottom: 16px;
+            padding: 3px;
+        }
+        
+        .song-title {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+        
+        .song-author {
+            font-size: 16px;
+            color: #7f8c8d;
+            margin-bottom: 8px;
+            font-style: italic;
+        }
+        
+        .song-info {
+            font-size: 16px;
+            color: #95a5a6;
+            margin-bottom: 12px;
+            padding: 5px;
+            font-style: italic;
+        }
+        
+        .song-text {
+            white-space: pre-wrap;
+            line-height: 1.1;
+            font-size: 24px;
+        }
+        
+        .song-text p {
+            margin: 0;
+        }
+        .song-toc-entry {
+            margin-bottom: 2px;
+            margin-top: 0;
+        }
+        .song-text h1, .song-text h2, .song-text h3 {
+            font-size: 28px;
+            margin: 10px 0 5px 0;
+        }
+        
+        div {
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    {% for song_data in songs %}
+    <div class="song" style="{% if song_data.song.font_size %}font-size: {{ song_data.song.font_size }}{% endif %} {% if song_data.song.font_name %}font-family: '{{ song_data.song.font_name }}', monospace;{% elif song_data.song.monospace %}font-family: 'Courier New', monospace;{% endif %}">
+        {% spaceless %}
+        <h2 class="song-title">{{ song_data.song.title }}</h2>
+        
+        {% if song_data.song.author %}
+        <div class="song-author">by {{ song_data.song.author }}</div>
+        {% endif %}
+        
+        {% if song_data.song.additional_info %}
+        <div class="song-info">{{ song_data.song.additional_info|linebreaks }}</div>
+        {% endif %}
+        {% endspaceless %}<div class="song-text">{{ song_data.html_text|safe|linebreaksbr }}</div>
+    </div>
+    {% endfor %}
+
+</body>
+</html>

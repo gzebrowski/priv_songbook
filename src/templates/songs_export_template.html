@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+	<title></title>
+	<meta name="generator" content="LibreOffice 25.2.4.3 (Windows)"/>
+	<meta name="created" content="2023-11-18T00:16:22.485000000"/>
+	<meta name="changed" content="2025-05-06T20:27:15.329000000"/>
+	<style type="text/css">
+        body {
+            background-color: black;
+            color: white;
+            font-size: 1.3rem;
+			padding-right: 1em;
+        }
+        body.light {
+            background-color: white;
+            color: black;
+        }
+        .scrollbtns {
+           position: fixed;
+           right: 0;
+           top: 20%;
+           width: 2.5em;
+           
+        }
+        /*
+        .maincontent {
+            overflow-y: scroll;
+            height: 95vh;
+        }*/
+        .scrollbtns .box {
+            display: block;
+            width: 100%;
+            height: 1.3em;
+            text-align: center;
+            line-height: 1.3em;
+            margin-bottom: 1rem;
+        }
+        .scrollbtns .btn {
+            /*background-color: rgba(0,0,0, 0.3);*/
+            background-color: rgba(255,255,255, 0.3);
+            font-size: 2em;
+            cursor: pointer;
+        }
+        .scrollbtns .info {
+            font-size: 2.2em;
+        }
+        .scrollbtns .btn.btndown {
+        }
+        .scrollbtns .btn.btnup {
+        }
+		p {
+			margin: 0;
+			padding: 0;
+			line-height: 1.1em;
+		}
+		.ret2toc {
+			margin-bottom: 2em;
+			margin-top: 2em;
+		}
+		a {
+			color: #FFFF88;
+		}
+		.toc .toc_item {
+			display: block;
+			margin-bottom: 0.5em;
+		}
+        .song-author {
+            font-size: 16px;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+        
+        .song-info {
+            font-size: 12px;
+            margin-bottom: 15px;
+            padding: 5px;
+            border-left: 4px solid #3498db;
+            font-style: italic;
+        }
+
+    </style>
+    {% include "includes/songs_scripts.html" %}
+    </head>
+<body class="xxlight">
+  <div class="maincontent">
+    <div class="scrollbtns">
+        <span class="box info" id="speedval"></span>
+        <a class="box btn btnpause">II</a>
+        <a class="box btn btnscroll btndown" data-val="-2">-</a>
+        <a class="box btn btnscroll btnup" data-val="2">+</a>
+        <a class="box btn btnnont btndown" data-val="-0.02">F-</a>
+        <a class="box btn btnnont btnup" data-val="0.02">F+</a>
+        <span class="box info" id="fntsize"></span>
+    </div>
+    <div class="textwrapper" fontsizer>
+      <div class="toc" id="toc">
+      {% for song_data in songs %}
+        <p class="toc_item"><a href="#nr_{{ song_data.song.title|slugify }}">{{ song_data.song.title }}</a></p>
+      {% endfor %}
+      </div>
+      {% for song_data in songs %}
+      <h2 class="songtitle" id="nr_{{ song_data.song.title|slugify }}">{{ song_data.song.title }}</h2>
+        {% if song_data.song.author %}
+        <div class="song-author">by {{ song_data.song.author }}</div>
+        {% endif %}
+
+        {% if song_data.song.additional_info %}
+        <div class="song-info">{{ song_data.song.additional_info|linebreaks }}</div>
+        {% endif %}
+
+        <div class="songtext" style="{% if song_data.song.font_size %}font-size: {{ song_data.song.font_size }}{% endif %} {% if song_data.song.font_name %}font-family: '{{ song_data.song.font_name }}', sans-serif;{% elif song_data.song.monospace %}font-family: 'Courier New', monospace;{% endif %}">
+            {{ song_data.html_text|safe|linebreaksbr }}
+        </div>
+        <div class="ret2toc"><a href="#toc">Back to TOC</a></div>
+      {% endfor %}
+    </div>
+  </div>
+</body>
+</html>
